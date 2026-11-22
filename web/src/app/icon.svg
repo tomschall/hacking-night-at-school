@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Brand asset: colours mirror tokens --hn-ink-900 / --hn-gold-400 / --hn-blue-500 -->
+  <rect width="64" height="64" rx="14" fill="#22242b"/>
+  <rect x="8" y="50" width="48" height="6" rx="3" fill="#0029ff"/>
+  <text x="32" y="42" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="38" font-weight="700" fill="#f2b944">@</text>
+</svg>
