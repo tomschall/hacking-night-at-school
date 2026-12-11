@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/figtree";
 import "@fontsource-variable/jetbrains-mono";
+// Theme "bern" – @font-face only; browsers download these files only when used
+import "@fontsource-variable/source-serif-4";
+import "@fontsource/im-fell-english";
+import "@fontsource/unifrakturmaguntia";
 import "./globals.css";
 import { event } from "@/content/event";
+import { DEFAULT_THEME, themeBootScript } from "@/lib/theme-config";
 
 const description = `${event.date.label}, ${event.date.time} · ${event.venue.name}, ${event.venue.room}. ${event.subheadline}`;
 
@@ -23,7 +28,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de-CH">
+    // the boot script may switch data-theme before hydration
+    <html lang="de-CH" data-theme={DEFAULT_THEME} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body>
         <a
           href="#main"

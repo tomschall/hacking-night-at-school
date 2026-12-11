@@ -100,7 +100,7 @@ export function RegistrationForm({
     return (
       <div role="status" aria-live="polite" className="flex flex-col gap-3">
         <div className="flex items-center gap-2">
-          <span className="grid size-7 shrink-0 animate-pop place-items-center rounded-pill bg-success text-fg">
+          <span className="grid size-7 shrink-0 animate-pop place-items-center rounded-full bg-success text-fg">
             <Icon name="check" size={28} strokeWidth={2.5} />
           </span>
           <div>

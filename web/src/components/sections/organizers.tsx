@@ -2,6 +2,7 @@ import { event } from "@/content/event";
 import { SectionHeader } from "@/components/section-header";
 import { Icon } from "@/components/ui/icon";
 import { CalendarButton } from "@/components/calendar-button";
+import { ThemeSwitch } from "@/components/theme-switch";
 
 const initials = (name: string) =>
   name
@@ -37,7 +38,7 @@ export function Organizers() {
               >
                 <span
                   aria-hidden="true"
-                  className="grid size-6 shrink-0 place-items-center rounded-pill bg-accent font-mono text-sm font-bold text-fg-on-accent"
+                  className="grid size-6 shrink-0 place-items-center rounded-full bg-accent font-mono text-sm font-bold text-fg-on-accent"
                 >
                   {initials(p.name)}
                 </span>
@@ -122,6 +123,7 @@ export function Organizers() {
             © 2026 {postal.name} · {event.name} · {event.edition}
           </p>
           <p>Mit Dank an die WKS KV Bildung Bern für die ersten zwei Ausgaben.</p>
+          <ThemeSwitch />
           <a href="#top" className="text-link underline underline-offset-4 hover:no-underline">
             Nach oben ↑
           </a>

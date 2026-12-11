@@ -51,6 +51,21 @@ Alle visuellen Entscheide liegen in [`web/src/styles/tokens.css`](web/src/styles
 
 Spacing: `--spacing: 8px`, also `p-1` = 8px, `p-2` = 16px (striktes 8px-Grid).
 
+### Themes
+
+| Theme | Datei | Herkunft |
+|---|---|---|
+| `campus` (Standard) | `tokens.css` | fusioniert aus gibb.ch und wksbern.ch |
+| `bern` | `theme-bern.css` | aus dem HackingNight-Logo gemessen (`web/design/logo-source.png`) |
+
+- **Umschalten:** Switch in Navbar, Mobile-Menü und Footer. Die Wahl wird im Browser gespeichert.
+- **Per Link:** `?theme=bern` bzw. `?theme=campus` erzwingt ein Theme.
+- **Umsetzung:** Ein Theme ist ein Block `:root[data-theme="…"]`, der die semantischen Tokens, die Kontext-Tokens (`--inverse-*`, `--brand-*`), Schriften, Radien und Schattenfarben (`--elevation-*`) umbelegt. Komponenten bleiben unverändert.
+- **Theme-spezifisches Markup:** über die Varianten `theme-bern:` / `theme-campus:`, z. B. Logo-Illustration statt Terminal im Hero.
+- **Neues Theme:** Datei unter `src/styles/` anlegen, in `globals.css` importieren, in `lib/theme-config.ts` und `scripts/check-tokens.mjs` registrieren.
+
+`web/design/` enthält Referenzmaterial (Original-Logo, ursprüngliches Token-Beispiel). Es ist nicht Teil des Builds.
+
 ## Inhalte pflegen
 
 - Event-Fakten, Navigation, Ablauf, Features: [`web/src/content/event.ts`](web/src/content/event.ts)

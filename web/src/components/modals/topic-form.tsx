@@ -103,7 +103,7 @@ export function TopicForm({ onClose }: { onClose: () => void }) {
     return (
       <div role="status" aria-live="polite" className="flex flex-col gap-3">
         <div className="flex items-center gap-2">
-          <span className="grid size-7 shrink-0 animate-pop place-items-center rounded-pill bg-accent text-fg-on-accent">
+          <span className="grid size-7 shrink-0 animate-pop place-items-center rounded-full bg-accent text-fg-on-accent">
             <Icon name="spark" size={28} />
           </span>
           <div>

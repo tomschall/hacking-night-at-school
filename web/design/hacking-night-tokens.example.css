@@ -1,0 +1,122 @@
+/**
+ * Hacking Night – Design Tokens
+ * Quelle: Logo_Hacking_Night_.png (Farben aus dem Bild gemessen)
+ * Format: storybook-design-token (Addon) – Annotationen @tokens / @presenter
+ */
+
+:root {
+  /**
+   * @tokens Farben – Marke
+   * @presenter Color
+   */
+  --hn-color-brand-red: #b5120c;        /* Pinselstrich-Banner, Hauptakzent */
+  --hn-color-brand-red-dark: #800804;   /* Banner-Schatten, Quaste */
+  --hn-color-brand-red-light: #b15e44;  /* ausgefranste Pinselränder */
+  --hn-color-bear-amber: #e7862a;       /* Bärenfell, Highlights */
+  --hn-color-bear-brown: #8e470a;       /* Bärenfell, Mittelton */
+  --hn-color-owl-ochre: #ce863d;        /* Eulengefieder */
+  --hn-color-gold: #eba251;             /* Brillenrand, Wappengold */
+
+  /**
+   * @tokens Farben – Papier (Hintergrund)
+   * @presenter Color
+   */
+  --hn-color-paper-50: #e3c6a4;
+  --hn-color-paper-100: #ddc09f;
+  --hn-color-paper-200: #d3b390;
+  --hn-color-paper-300: #cda67d;
+  --hn-color-paper-400: #ba8b5b;
+
+  /**
+   * @tokens Farben – Sepia / Tinte (Stadtansicht)
+   * @presenter Color
+   */
+  --hn-color-sepia-300: #a18366;
+  --hn-color-sepia-400: #84684d;
+  --hn-color-sepia-500: #73624e;
+  --hn-color-sepia-600: #635341;
+  --hn-color-sepia-700: #4d4235;
+  --hn-color-sepia-800: #332b20;
+  --hn-color-ink-900: #1e1107;
+  --hn-color-ink-950: #080704;          /* Doktorhut, tiefstes Schwarz */
+
+  /**
+   * @tokens Farben – Semantisch
+   * @presenter Color
+   */
+  --hn-color-bg: var(--hn-color-paper-100);
+  --hn-color-bg-raised: var(--hn-color-paper-50);
+  --hn-color-bg-inverse: var(--hn-color-ink-900);
+  --hn-color-text: var(--hn-color-ink-900);
+  --hn-color-text-muted: var(--hn-color-sepia-600);
+  --hn-color-text-inverse: var(--hn-color-paper-50);
+  --hn-color-accent: var(--hn-color-brand-red);
+  --hn-color-accent-hover: var(--hn-color-brand-red-dark);
+  --hn-color-highlight: var(--hn-color-bear-amber);
+  --hn-color-border: var(--hn-color-sepia-400);
+
+  /**
+   * @tokens Schriftfamilien
+   * @presenter FontFamily
+   */
+  --hn-font-display: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --hn-font-heading: "IM Fell English", "Georgia", serif;
+  --hn-font-body: "Source Serif 4", "Georgia", serif;
+  --hn-font-code: "JetBrains Mono", "Fira Code", monospace;
+
+  /**
+   * @tokens Schriftgrössen
+   * @presenter FontSize
+   */
+  --hn-font-size-xs: 0.75rem;
+  --hn-font-size-sm: 0.875rem;
+  --hn-font-size-md: 1rem;
+  --hn-font-size-lg: 1.25rem;
+  --hn-font-size-xl: 1.75rem;
+  --hn-font-size-2xl: 2.5rem;
+  --hn-font-size-3xl: 3.5rem;
+
+  /**
+   * @tokens Schriftgewichte
+   * @presenter FontWeight
+   */
+  --hn-font-weight-regular: 400;
+  --hn-font-weight-semibold: 600;
+  --hn-font-weight-bold: 700;
+
+  /**
+   * @tokens Abstände
+   * @presenter Spacing
+   */
+  --hn-space-1: 4px;
+  --hn-space-2: 8px;
+  --hn-space-3: 12px;
+  --hn-space-4: 16px;
+  --hn-space-6: 24px;
+  --hn-space-8: 32px;
+  --hn-space-12: 48px;
+
+  /**
+   * @tokens Radien
+   * @presenter BorderRadius
+   */
+  --hn-radius-none: 0;
+  --hn-radius-sm: 2px;                  /* Holzschnitt-Look: eher kantig */
+  --hn-radius-md: 4px;
+  --hn-radius-badge: 0 0 50% 50% / 0 0 30% 30%; /* Wappenschild-Form */
+
+  /**
+   * @tokens Schatten
+   * @presenter Shadow
+   */
+  --hn-shadow-sm: 0 1px 2px rgba(30, 17, 7, 0.25);
+  --hn-shadow-md: 0 4px 12px rgba(30, 17, 7, 0.30);
+  --hn-shadow-glow-red: 0 0 24px rgba(181, 18, 12, 0.45);
+
+  /**
+   * @tokens Verläufe
+   * @presenter Gradient
+   */
+  --hn-gradient-paper: radial-gradient(ellipse at center, #e3c6a4 0%, #cda67d 70%, #ba8b5b 100%);
+  --hn-gradient-fur: linear-gradient(160deg, #e7862a 0%, #8e470a 60%, #1e1107 100%);
+}

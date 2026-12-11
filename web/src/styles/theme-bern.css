@@ -1,0 +1,174 @@
+/*
+ * ===========================================================================
+ *  Theme "bern" – extracted from the HackingNight@School logo
+ * ===========================================================================
+ *  Motif: woodcut / sepia engraving of Bern (Münster, Bundeshaus, Aare),
+ *  an owl with mortarboard and red glasses riding the Bernese bear,
+ *  a red brush-stroke banner and the Bernese coat of arms.
+ *
+ *  Colours were measured from web/design/logo-source.png:
+ *    measured  – median/average of the matching pixels (hue masks + clusters)
+ *    derived   – not present in the logo, added for contrast or UI needs
+ *
+ *  Activated by <html data-theme="bern">. Overrides layers 2 + 3 of
+ *  tokens.css; components stay untouched.
+ * ===========================================================================
+ */
+
+:root {
+  /* --- Paper (sky & background) ---------------------------------------- */
+  --bern-paper-0: #f4e8d6; /* derived  – lightest parchment          */
+  --bern-paper-50: #e3c6a4; /* measured – sky highlights               */
+  --bern-paper-100: #ddc09f; /* measured – sky, cluster 6.4 %           */
+  --bern-paper-200: #d3b391; /* measured – sky, cluster 8.6 %           */
+  --bern-paper-300: #c5a27d; /* measured – sky shadow, cluster 10.1 %   */
+  --bern-paper-400: #a18466; /* measured – Aare / haze, cluster 7.1 %   */
+
+  /* --- Sepia & ink (engraved city) ------------------------------------- */
+  --bern-sepia-500: #73624e; /* measured – roofs, cluster 8.4 %          */
+  --bern-sepia-600: #635341; /* measured – old town, cluster 10.3 %      */
+  --bern-sepia-700: #4a3928; /* measured – facades, cluster 9.6 %        */
+  --bern-sepia-800: #2d2419; /* measured – forest, cluster 6.7 %         */
+  --bern-ink-900: #1e1107; /* measured – engraving lines              */
+  --bern-ink-950: #0e0a04; /* measured – mortarboard, deepest black   */
+
+  /* --- Red brush stroke & glasses -------------------------------------- */
+  --bern-red-100: #efcfb6; /* derived  – red tint on paper            */
+  --bern-red-200: #e6b899; /* derived  – hover of red tint            */
+  --bern-red-300: #ab4832; /* measured – frayed brush edges           */
+  --bern-red-500: #9c1e11; /* measured – brush stroke                 */
+  --bern-red-700: #790b04; /* measured – brush shadow, tassel         */
+  --bern-red-900: #520702; /* derived  – pressed state                */
+
+  /* --- Bear fur, owl, coat of arms ------------------------------------- */
+  --bern-amber-100: #f3d6ae; /* derived  – amber tint                   */
+  --bern-amber-400: #e28228; /* measured – fur highlights               */
+  --bern-brown-600: #944d0f; /* measured – fur mid tone                 */
+  --bern-brown-700: #803f0a; /* measured – fur shadow                   */
+  --bern-ochre-300: #cc9a65; /* measured – owl feathers                 */
+  --bern-gold-300: #ebc054; /* measured – Bernese arms yellow          */
+
+  /* --- Feedback (logo has no green) ------------------------------------ */
+  --bern-moss-100: #e4dcb2; /* derived */
+  --bern-moss-400: #8a9a3c; /* derived */
+  --bern-moss-700: #3f4a12; /* derived */
+}
+
+:root[data-theme="bern"] {
+  /* ---------------------------------------------------- colour – light */
+  --color-bg: var(--bern-paper-50);
+  --color-surface: var(--bern-paper-100);
+  --color-surface-muted: var(--bern-paper-200);
+  --color-surface-raised: var(--bern-paper-0);
+
+  --color-fg: var(--bern-ink-900);
+  --color-fg-muted: var(--bern-sepia-700);
+  --color-fg-on-primary: var(--bern-paper-0);
+  --color-fg-on-accent: var(--bern-ink-900);
+
+  --color-border: var(--bern-paper-400);
+  --color-border-input: var(--bern-sepia-500);
+  --color-border-strong: var(--bern-ink-900);
+
+  /* Primary = red brush stroke */
+  --color-primary: var(--bern-red-500);
+  --color-primary-hover: var(--bern-red-700);
+  --color-primary-active: var(--bern-red-900);
+  --color-primary-soft: var(--bern-red-100);
+  --color-primary-soft-hover: var(--bern-red-200);
+  --color-primary-ink: var(--bern-red-700);
+  --color-link: var(--bern-red-700);
+
+  /* Accent = bear fur */
+  --color-accent: var(--bern-amber-400);
+  --color-accent-soft: var(--bern-amber-100);
+  --color-accent-ink: var(--bern-brown-700);
+
+  /* Secondary = owl */
+  --color-secondary: var(--bern-ochre-300);
+  --color-secondary-soft: var(--bern-paper-0);
+  --color-secondary-ink: var(--bern-sepia-700);
+
+  --color-success: var(--bern-moss-400);
+  --color-success-soft: var(--bern-moss-100);
+  --color-success-ink: var(--bern-moss-700);
+  --color-danger: var(--bern-red-500);
+  --color-danger-soft: var(--bern-red-100);
+  --color-danger-ink: var(--bern-red-700);
+
+  --color-night: var(--bern-ink-900);
+  --color-night-raised: var(--bern-sepia-800);
+  --color-night-border: var(--bern-sepia-700);
+
+  --color-focus: var(--bern-red-500);
+  --color-backdrop: color-mix(in oklab, var(--bern-ink-950) 75%, transparent);
+  --color-grid-line: color-mix(in oklab, var(--bern-ink-900) 10%, transparent);
+
+  /* ------------------------------------------------- context – night */
+  --inverse-bg: var(--bern-ink-900);
+  --inverse-surface: var(--bern-sepia-800);
+  --inverse-surface-muted: var(--bern-sepia-700);
+  --inverse-fg: var(--bern-paper-50);
+  --inverse-fg-muted: var(--bern-paper-300);
+  --inverse-border: var(--bern-sepia-700);
+  --inverse-border-input: var(--bern-sepia-500);
+  --inverse-border-strong: var(--bern-paper-50);
+  --inverse-link: var(--bern-gold-300);
+  --inverse-focus: var(--bern-gold-300);
+  --inverse-grid-line: color-mix(in oklab, var(--bern-paper-50) 7%, transparent);
+
+  /* ------------------------------------------------- context – brand */
+  --brand-bg: var(--bern-red-500);
+  --brand-fg: var(--bern-paper-0);
+  --brand-fg-muted: var(--bern-paper-50);
+  --brand-border: var(--bern-red-300);
+  --brand-border-strong: var(--bern-paper-0);
+  --brand-link: var(--bern-paper-0);
+  --brand-focus: var(--bern-gold-300);
+
+  /* ------------------------------------------------------ typography */
+  --font-sans: "Source Serif 4 Variable", "Georgia", serif;
+  --font-heading: "IM Fell English", "Georgia", serif;
+  --font-display: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --type-heading-weight: 400;
+  --type-display-weight: 400;
+  --tracking-tight: -0.005em;
+  --tracking-display: 0;
+  font-synthesis-weight: none; /* the old-style faces have a single weight */
+
+  /* ---------------------------------------------- radius – woodcut */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-pill: 4px;
+  --radius-emblem: 0 0 50% 50% / 0 0 34% 34%; /* coat-of-arms shield */
+
+  /* -------------------------------------------------------- elevation */
+  --elevation-ink: var(--bern-ink-900);
+  --elevation-accent: var(--bern-red-500);
+}
+
+/* Engraving hatch instead of the blueprint grid */
+@layer utilities {
+  :root[data-theme="bern"] .bg-grid {
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--color-grid-line) 0 1px,
+      transparent 1px 7px
+    );
+    background-size: auto;
+  }
+}
+
+/* Printed-paper grain over the whole page (purely decorative) */
+:root[data-theme="bern"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .07 0 0 0 0 .03 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

@@ -5,6 +5,7 @@ import { nav } from "@/content/event";
 import { useRegistration } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { Logo } from "@/components/logo";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { useModal } from "@/components/modals/modal-provider";
@@ -48,7 +49,7 @@ export function Navbar() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="rounded-pill px-1.5 py-1 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-muted hover:text-fg"
+                  className="rounded-pill px-1 py-1 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-muted hover:text-fg xl:px-1.5"
                 >
                   {item.label}
                 </a>
@@ -58,6 +59,9 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <div className="hidden lg:block">
+            <ThemeSwitch compact />
+          </div>
           <div className="hidden sm:block">{cta}</div>
           <button
             type="button"
@@ -92,6 +96,10 @@ export function Navbar() {
               </li>
             ))}
           </ul>
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-xs tracking-wide text-fg-muted uppercase">Design</span>
+            <ThemeSwitch />
+          </div>
           <div className="sm:hidden" onClickCapture={() => setMenuOpen(false)}>
             {cta}
           </div>

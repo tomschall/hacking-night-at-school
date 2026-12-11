@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { event } from "@/content/event";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { OpenModalButton } from "@/components/modals/modal-provider";
@@ -27,24 +28,26 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="absolute -top-24 -right-24 -z-10 size-[40rem] rounded-pill bg-primary opacity-30 blur-3xl"
+        className="absolute -top-24 -right-24 -z-10 size-[40rem] rounded-full bg-primary opacity-30 blur-3xl"
       />
 
       <div className="container-page flex flex-col gap-6 pt-8 pb-6 md:pt-14 md:pb-8">
         <p className="inline-flex w-fit items-center gap-1 rounded-pill border border-border bg-surface px-1.5 py-0.5 font-mono text-xs font-medium tracking-wide text-fg uppercase">
-          <span className="size-1 rounded-pill bg-accent" aria-hidden="true" />
+          <span className="size-1 rounded-full bg-accent" aria-hidden="true" />
           {event.badge}
         </p>
 
         <h1 id="hero-title" className="text-display font-extrabold tracking-display">
-          HackingNight
-          <wbr />
-          <span className="text-accent">@</span>School –{" "}
-          <span className="block text-fg-muted md:inline">Tüfteln, Coden &amp; Austauschen.</span>
+          <span className="font-display">
+            HackingNight
+            <wbr />
+            <span className="text-accent">@</span>School
+          </span>{" "}
+          – <span className="block text-fg-muted md:inline">Tüfteln, Coden &amp; Austauschen.</span>
         </h1>
 
         <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
-          <div className="flex flex-col gap-4 lg:col-span-7">
+          <div className="flex flex-col gap-4 lg:col-span-7 theme-bern:lg:col-span-6">
             <p className="max-w-text text-lg text-fg-muted md:text-xl">{event.subheadline}</p>
             <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap">
               <OpenModalButton modal="register" variant="accent" size="lg">
@@ -58,15 +61,31 @@ export function Hero() {
             </div>
           </div>
 
-          {/* terminal teaser */}
+          {/* theme "bern": the logo illustration */}
+          <figure className="hidden lg:col-span-6 theme-bern:block">
+            <div className="rounded-lg border border-border bg-surface p-1 shadow-hard-accent">
+              <Image
+                src="/brand/hackingnight-bern-1600.webp"
+                width={1600}
+                height={900}
+                alt="Eine Eule mit Doktorhut, roter Brille, Laptop und Schraubenzieher reitet auf einem Berner Bären über der Altstadt von Bern mit Münster, Bundeshaus und Aare."
+                className="h-auto w-full rounded-md"
+              />
+            </div>
+            <figcaption className="mt-1 font-mono text-xs text-fg-muted">
+              Eule &amp; Bär über Bern · {event.edition}
+            </figcaption>
+          </figure>
+
+          {/* theme "campus": terminal teaser */}
           <div
             aria-hidden="true"
-            className="hidden rounded-lg border border-border bg-surface p-2 font-mono text-sm shadow-hard-accent lg:col-span-5 lg:block"
+            className="hidden rounded-lg border border-border bg-surface p-2 font-mono text-sm shadow-hard-accent lg:col-span-5 theme-campus:lg:block"
           >
             <div className="mb-1.5 flex gap-0.5">
-              <span className="size-1 rounded-pill bg-danger" />
-              <span className="size-1 rounded-pill bg-accent" />
-              <span className="size-1 rounded-pill bg-success" />
+              <span className="size-1 rounded-full bg-danger" />
+              <span className="size-1 rounded-full bg-accent" />
+              <span className="size-1 rounded-full bg-success" />
             </div>
             <p>
               <span className="text-accent">$</span> hackingnight --edition 3

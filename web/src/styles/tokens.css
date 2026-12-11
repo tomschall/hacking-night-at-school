@@ -15,9 +15,15 @@
  *      Tailwind generates utilities only for these names because the
  *      default palette is reset (`--color-*: initial`).
  *
- *  Layer 3 – Contextual remapping (.surface-inverse)
- *      Dark "night" sections re-map the semantic tokens, so the same
- *      component markup works on light and dark surfaces.
+ *  Layer 3 – Context tokens (--inverse-*, --brand-*)
+ *      Dark "night" sections (.surface-inverse) and the call-to-action band
+ *      (.surface-primary) re-map the semantic tokens to these, so the same
+ *      component markup works on light, dark and brand surfaces.
+ *
+ *  Themes
+ *      This file is the default theme "campus" (gibb × WKS).
+ *      Further themes override layers 2–3 on :root[data-theme="…"],
+ *      see theme-bern.css (extracted from the HackingNight logo).
  * ===========================================================================
  */
 
@@ -60,6 +66,39 @@
   --hn-ink-700: #3b404c;
   --hn-ink-800: #2f333e; /* gibb dark hover */
   --hn-ink-900: #22242b; /* gibb ink        */
+
+  /* --- Context: night surface (.surface-inverse) -------------------------
+     Gold glows at night → on dark surfaces the accent takes the CTA role. */
+  --inverse-bg: var(--hn-ink-900);
+  --inverse-surface: var(--hn-ink-800);
+  --inverse-surface-muted: var(--hn-ink-700);
+  --inverse-fg: var(--hn-white);
+  --inverse-fg-muted: var(--hn-gray-300);
+  --inverse-border: var(--hn-ink-700);
+  --inverse-border-input: var(--hn-gray-500);
+  --inverse-border-strong: var(--hn-white);
+  --inverse-link: var(--hn-blue-300);
+  --inverse-focus: var(--hn-gold-400);
+  --inverse-grid-line: color-mix(in oklab, var(--hn-white) 6%, transparent);
+
+  /* --- Context: brand surface (.surface-primary, CTA band) --------------- */
+  --brand-bg: var(--hn-blue-500);
+  --brand-fg: var(--hn-white);
+  --brand-fg-muted: var(--hn-blue-100);
+  --brand-border: var(--hn-blue-300);
+  --brand-border-strong: var(--hn-white);
+  --brand-link: var(--hn-white);
+  --brand-focus: var(--hn-gold-400);
+
+  /* --- Elevation colours (Tailwind inlines shadow values at build time,
+         so themes override these instead of --shadow-*) ----------------- */
+  --elevation-ink: var(--hn-ink-900);
+  --elevation-accent: var(--hn-gold-400);
+
+  /* --- Type roles (not Tailwind utilities; consumed by base styles) ------ */
+  --type-heading-weight: 800;
+  --type-display-weight: 800;
+  --type-display-transform: none;
 }
 
 @theme {
@@ -118,6 +157,12 @@
   --color-night-raised: var(--hn-ink-800);
   --color-night-border: var(--hn-ink-700);
 
+  /* Theme switch previews – constant in every theme */
+  --color-swatch-campus: var(--hn-blue-500);
+  --color-swatch-campus-alt: var(--hn-gold-400);
+  --color-swatch-bern: var(--bern-red-500);
+  --color-swatch-bern-alt: var(--bern-amber-400);
+
   --color-focus: var(--hn-blue-500);
   --color-backdrop: color-mix(in oklab, var(--hn-ink-900) 72%, transparent);
   --color-grid-line: color-mix(in oklab, var(--hn-white) 6%, transparent);
@@ -129,6 +174,8 @@
   /*  → JetBrains Mono für Meta-Infos (Hacker-Charakter).                */
   /* ------------------------------------------------------------------ */
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans); /* h1–h3                     */
+  --font-display: var(--font-sans); /* hero wordmark, logo        */
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 
   /* Fluid type scale (Major Third, 1.25) – base 16 → 18px like gibb */
@@ -170,17 +217,18 @@
   --radius-lg: 1rem; /* 16px cards, banners       */
   --radius-xl: 1.5rem; /* 24px modals, hero panels  */
   --radius-pill: 9999px; /* buttons, badges (beide)   */
+  --radius-emblem: 0.25rem; /* "@" mark in the wordmark  */
 
   /* ------------------------------------------------------------------ */
   /*  Elevation – gibb soft shadow + "hacker" hard offset shadow         */
   /* ------------------------------------------------------------------ */
-  --shadow-sm: 0 1px 2px color-mix(in oklab, var(--hn-ink-900) 8%, transparent);
+  --shadow-sm: 0 1px 2px color-mix(in oklab, var(--elevation-ink) 8%, transparent);
   --shadow-card:
-    0 1px 10px color-mix(in oklab, var(--hn-ink-900) 10%, transparent),
-    0 2px 15px color-mix(in oklab, var(--hn-ink-900) 5%, transparent);
-  --shadow-overlay: 0 24px 64px color-mix(in oklab, var(--hn-ink-900) 28%, transparent);
-  --shadow-hard: 6px 6px 0 0 var(--hn-ink-900);
-  --shadow-hard-accent: 6px 6px 0 0 var(--hn-gold-400);
+    0 1px 10px color-mix(in oklab, var(--elevation-ink) 10%, transparent),
+    0 2px 15px color-mix(in oklab, var(--elevation-ink) 5%, transparent);
+  --shadow-overlay: 0 24px 64px color-mix(in oklab, var(--elevation-ink) 28%, transparent);
+  --shadow-hard: 6px 6px 0 0 var(--elevation-ink);
+  --shadow-hard-accent: 6px 6px 0 0 var(--elevation-accent);
 
   --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -221,35 +269,37 @@
   width: calc(100% - var(--spacing) * 4);
 }
 
-/*
- * Night surface: re-maps semantic tokens so components stay theme-agnostic.
- * Gold glows at night → on dark surfaces the accent takes the CTA role.
- */
+/* Night surface – values come from the --inverse-* context of the active theme */
 @utility surface-inverse {
-  background-color: var(--hn-ink-900);
-  --color-bg: var(--hn-ink-900);
-  --color-surface: var(--hn-ink-800);
-  --color-surface-muted: var(--hn-ink-700);
-  --color-surface-raised: var(--hn-ink-800);
-  --color-fg: var(--hn-white);
-  --color-fg-muted: var(--hn-gray-300);
-  --color-border: var(--hn-ink-700);
-  --color-border-input: var(--hn-gray-500);
-  --color-border-strong: var(--hn-white);
-  --color-link: var(--hn-blue-300);
-  --color-focus: var(--hn-gold-400);
+  --color-bg: var(--inverse-bg);
+  --color-surface: var(--inverse-surface);
+  --color-surface-muted: var(--inverse-surface-muted);
+  --color-surface-raised: var(--inverse-surface);
+  --color-fg: var(--inverse-fg);
+  --color-fg-muted: var(--inverse-fg-muted);
+  --color-border: var(--inverse-border);
+  --color-border-input: var(--inverse-border-input);
+  --color-border-strong: var(--inverse-border-strong);
+  --color-link: var(--inverse-link);
+  --color-focus: var(--inverse-focus);
+  --color-grid-line: var(--inverse-grid-line);
+  background-color: var(--color-bg);
   color: var(--color-fg);
 }
 
-/* Primary (gibb blue) surface – used for the call-to-action band. */
+/* Brand surface (call-to-action band) – values from the --brand-* context */
 @utility surface-primary {
-  background-color: var(--hn-blue-500);
-  --color-bg: var(--hn-blue-500);
-  --color-fg: var(--hn-white);
-  --color-fg-muted: var(--hn-blue-100);
-  --color-border: var(--hn-blue-300);
-  --color-border-strong: var(--hn-white);
-  --color-link: var(--hn-white);
-  --color-focus: var(--hn-gold-400);
+  --color-bg: var(--brand-bg);
+  --color-fg: var(--brand-fg);
+  --color-fg-muted: var(--brand-fg-muted);
+  --color-border: var(--brand-border);
+  --color-border-strong: var(--brand-border-strong);
+  --color-link: var(--brand-link);
+  --color-focus: var(--brand-focus);
+  background-color: var(--color-bg);
   color: var(--color-fg);
 }
+
+/* Show/hide markup per theme: theme-bern:block, theme-campus:hidden … */
+@custom-variant theme-campus (&:where(:root:not([data-theme="bern"]) *));
+@custom-variant theme-bern (&:where([data-theme="bern"] *));

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/theme-bern.css";
 
 @layer base {
   html {
@@ -29,6 +30,8 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--type-heading-weight);
     text-wrap: balance;
   }
 
